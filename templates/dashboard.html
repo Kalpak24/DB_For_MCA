@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  .dashboard-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 40px 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+
+  .welcome-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 80px 60px;
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    animation: fadeInScale 0.6s ease-out;
+  }
+
+  @keyframes fadeInScale {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .wave-emoji {
+    display: inline-block;
+    font-size: 64px;
+    animation: wave 2s ease-in-out infinite;
+    transform-origin: 70% 70%;
+    margin-bottom: 24px;
+  }
+
+  @keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    10%, 30% { transform: rotate(14deg); }
+    20%, 40% { transform: rotate(-8deg); }
+    50% { transform: rotate(14deg); }
+    60% { transform: rotate(0deg); }
+  }
+
+  .welcome-card h2 {
+    margin: 0 0 24px 0;
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    animation: slideIn 0.8s ease-out 0.2s both;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .welcome-card p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 20px;
+    font-weight: 400;
+    animation: slideIn 0.8s ease-out 0.4s both;
+  }
+
+  @media (max-width: 768px) {
+    .welcome-card {
+      padding: 60px 32px;
+    }
+
+    .welcome-card h2 {
+      font-size: 36px;
+    }
+
+    .welcome-card p {
+      font-size: 18px;
+    }
+
+    .wave-emoji {
+      font-size: 48px;
+    }
+  }
+</style>
+
+<div class="dashboard-container">
+  <div class="welcome-card">
+    <span class="wave-emoji">👋</span>
+    <h2>Welcome, {{ name }}</h2>
+    <p>Select an option from the menu.</p>
+  </div>
+</div>
+{% endblock %}

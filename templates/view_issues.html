@@ -1,0 +1,214 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  .issued-books-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
+  .page-header h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .page-subtitle {
+    color: #718096;
+    font-size: 0.95rem;
+  }
+
+  .table-wrapper {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+  }
+
+  .books-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .books-table thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+
+  .books-table th {
+    padding: 1rem 1.5rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: white;
+  }
+
+  .books-table tbody tr {
+    border-bottom: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+  }
+
+  .books-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .books-table tbody tr:hover {
+    background: #f7fafc;
+    transform: scale(1.01);
+  }
+
+  .books-table td {
+    padding: 1.25rem 1.5rem;
+    color: #2d3748;
+  }
+
+  .book-title {
+    font-weight: 600;
+    color: #1a202c;
+    font-size: 1rem;
+  }
+
+  .user-name {
+    color: #4a5568;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .user-icon {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+
+  .issue-date {
+    color: #718096;
+    font-size: 0.9rem;
+  }
+
+  .return-btn {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(245, 87, 108, 0.3);
+  }
+
+  .return-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(245, 87, 108, 0.4);
+  }
+
+  .return-btn:active {
+    transform: translateY(0);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #a0aec0;
+  }
+
+  .empty-state-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+  }
+
+  .empty-state-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .empty-state-subtext {
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 768px) {
+    .issued-books-container {
+      padding: 1rem;
+    }
+
+    .books-table th,
+    .books-table td {
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+    }
+
+    .page-header h2 {
+      font-size: 1.5rem;
+    }
+
+    .user-name {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+    }
+  }
+</style>
+
+<div class="issued-books-container">
+  <div class="page-header">
+    <h2>📚 Issued Books</h2>
+    <p class="page-subtitle">Manage currently issued books and track returns</p>
+  </div>
+
+  <div class="table-wrapper">
+    {% if issues %}
+      <table class="books-table">
+        <thead>
+          <tr>
+            <th>Book Title</th>
+            <th>User</th>
+            <th>Issue Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in issues %}
+            <tr>
+              <td><div class="book-title">{{ i.book_title }}</div></td>
+              <td>
+                <div class="user-name">
+                  <div class="user-icon">{{ i.user_name[0].upper() }}</div>
+                  <span>{{ i.user_name }}</span>
+                </div>
+              </td>
+              <td><div class="issue-date">{{ i.issue_date }}</div></td>
+              <td>
+                <a href="{{ url_for('return_book', issue_id=i._id) }}" class="return-btn">Return Book</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-state-icon">📖</div>
+        <div class="empty-state-text">No Books Issued</div>
+        <div class="empty-state-subtext">All books are currently available in the library</div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

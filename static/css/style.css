@@ -1,0 +1,45 @@
+body {
+  font-family: Arial;
+  background-color: #f7f7f7;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: #4CAF50;
+  color: white;
+  padding: 10px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+.container {
+  padding: 20px;
+}
+
+.alert {
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.alert.success { background: #c8e6c9; }
+.alert.danger { background: #ffcdd2; }
+.alert.info { background: #bbdefb; }
+
+form input, select {
+  display: block;
+  margin: 10px 0;
+  padding: 8px;
+}
+
+button {
+  padding: 8px 15px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+}

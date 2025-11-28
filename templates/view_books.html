@@ -1,0 +1,227 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  .books-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 40px 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+
+  .books-card {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 48px;
+    animation: fadeInScale 0.6s ease-out;
+  }
+
+  @keyframes fadeInScale {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .books-header {
+    margin-bottom: 32px;
+  }
+
+  .books-header h2 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border: none;
+  }
+
+  th {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 18px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none;
+  }
+
+  th:first-child {
+    border-top-left-radius: 16px;
+  }
+
+  th:last-child {
+    border-top-right-radius: 16px;
+  }
+
+  td {
+    padding: 16px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #374151;
+    font-size: 15px;
+    vertical-align: middle;
+    border-left: none;
+    border-right: none;
+  }
+
+  tr {
+    transition: all 0.3s ease;
+  }
+
+  tr:hover {
+    background: rgba(102, 126, 234, 0.05);
+    transform: scale(1.01);
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr:last-child td:first-child {
+    border-bottom-left-radius: 16px;
+  }
+
+  tr:last-child td:last-child {
+    border-bottom-right-radius: 16px;
+  }
+
+  .book-image-cell {
+    width: 100px;
+  }
+
+  .book-image {
+    width: 80px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+  }
+
+  tr:hover .book-image {
+    transform: scale(1.05);
+  }
+
+  .no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 120px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    border-radius: 8px;
+    color: #9ca3af;
+    font-size: 12px;
+    text-align: center;
+    border: 2px dashed #d1d5db;
+  }
+
+  .book-title {
+    font-weight: 600;
+    color: #1f2937;
+  }
+
+  .book-author {
+    color: #6b7280;
+  }
+
+  .book-category {
+    display: inline-block;
+    padding: 6px 12px;
+    background: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .book-quantity {
+    font-weight: 600;
+    color: #10b981;
+  }
+
+  @media (max-width: 768px) {
+    .books-card {
+      padding: 24px;
+    }
+
+    .books-header h2 {
+      font-size: 28px;
+    }
+
+    th, td {
+      padding: 12px 8px;
+      font-size: 13px;
+    }
+
+    .book-image {
+      width: 60px;
+      height: 90px;
+    }
+
+    .no-image {
+      width: 60px;
+      height: 90px;
+      font-size: 10px;
+    }
+  }
+</style>
+
+<div class="books-container">
+  <div class="books-card">
+    <div class="books-header">
+      <h2>All Books</h2>
+    </div>
+
+    <div class="table-wrapper">
+      <table border="1">
+        <tr>
+          <th>Image</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Category</th>
+          <th>Quantity</th>
+        </tr>
+        {% for b in books %}
+          <tr>
+            <td class="book-image-cell">
+              {% if b.image %}
+                <img src="{{ url_for('static', filename='images/books/' + b.image) }}" width="80" class="book-image">
+              {% else %}
+                <div class="no-image">No Image</div>
+              {% endif %}
+            </td>
+            <td class="book-title">{{ b.title }}</td>
+            <td class="book-author">{{ b.author }}</td>
+            <td><span class="book-category">{{ b.category }}</span></td>
+            <td class="book-quantity">{{ b.quantity }}</td>
+          </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
